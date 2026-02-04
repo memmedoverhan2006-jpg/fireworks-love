@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fireworks Love</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+  }
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 1.5s ease-out forwards;
+  }
+  @keyframes float {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-80px); }
+  }
+</style>
+</head>
+<body>
+
+<script>
+document.addEventListener("click", (e) => {
+  // fireworks
+  for (let i = 0; i < 25; i++) {
+    const dot = document.createElement("div");
+    dot.style.position = "absolute";
+    dot.style.width = "8px";
+    dot.style.height = "8px";
+    dot.style.borderRadius = "50%";
+    dot.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    dot.style.left = e.clientX + "px";
+    dot.style.top = e.clientY + "px";
+    document.body.appendChild(dot);
+
+    const angle = Math.random() * 2 * Math.PI;
+    const dist = Math.random() * 120;
+    dot.animate([
+      { transform: "translate(0,0)", opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
+    ], { duration: 800 });
+
+    setTimeout(() => dot.remove(), 800);
+  }
+
+  // text
+  const text = document.createElement("div");
+  text.innerHTML = "I ❤️ Lachin";
+  text.style.position = "absolute";
+  text.style.color = "white";
+  text.style.fontSize = "22px";
+  text.style.left = e.clientX + "px";
+  text.style.top = (e.clientY + 40) + "px";
+  document.body.appendChild(text);
+  setTimeout(() => text.remove(), 1200);
+
+  // hearts
+  for (let i = 0; i < 8; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = (e.clientX + Math.random()*40 - 20) + "px";
+    heart.style.top = (e.clientY + Math.random()*40 - 20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1500);
+  }
+});
+</script>
+
+</body>
+</html>
